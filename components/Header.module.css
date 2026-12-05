@@ -1,0 +1,287 @@
+.spacer {
+  height: var(--site-header-height);
+}
+.header[data-scroll-header] {
+  --header-brand-symbol-size: 52px;
+  --header-brand-name-size: 16px;
+  --header-brand-tagline-size: 12px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--site-header-height);
+  background: transparent;
+  border-bottom-color: transparent;
+  color: var(--color-text);
+  transition:
+    top 200ms ease,
+    color 160ms ease;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #fffffff5;
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 1px 0 var(--color-border),
+    0 8px 28px #10182c08;
+  opacity: 1;
+  transition: opacity 160ms ease;
+}
+.header[data-hidden='true'] {
+  top: calc(-1 * var(--site-header-height) - 2px);
+}
+.header:has(:focus-visible) {
+  top: 0;
+  transition: none;
+}
+.header[data-theme='hero'] {
+  color: #f4f5ff;
+}
+.header[data-theme='hero']::before {
+  opacity: 0;
+}
+.header :global(.nav-wrap) {
+  height: 100%;
+}
+.header .brand {
+  flex-shrink: 0;
+  gap: 14px;
+  min-height: var(--header-brand-symbol-size);
+  letter-spacing: normal;
+}
+.header .brand .brandSymbol {
+  width: var(--header-brand-symbol-size);
+  height: var(--header-brand-symbol-size);
+}
+.brandWordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-body), Arial, sans-serif;
+  white-space: nowrap;
+}
+.brandName {
+  color: var(--color-text);
+  font-size: var(--header-brand-name-size);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+}
+.brandTagline {
+  color: #086c99;
+  font-size: var(--header-brand-tagline-size);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.32em;
+}
+.searchTrigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  flex-shrink: 0;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    background 180ms,
+    border-color 180ms;
+}
+.searchTrigger:hover {
+  border-color: var(--color-primary);
+}
+.searchTrigger svg {
+  flex-shrink: 0;
+}
+.searchTrigger kbd {
+  display: none;
+  font-family: inherit;
+  font-size: 10px;
+  opacity: 0.85;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  padding: 1px 4px;
+}
+.mobileSearch {
+  display: none;
+}
+@media (min-width: 1440px) {
+  .searchTrigger kbd {
+    display: inline-block;
+  }
+}
+@media (min-width: 1201px) and (max-width: 1380px) {
+  .header :global(.navigation),
+  .header .navigationTriggers {
+    gap: 12px;
+  }
+  .desktopSearch {
+    padding: 0;
+    width: 44px;
+  }
+  .desktopSearch span {
+    display: none;
+  }
+}
+
+.header[data-theme='hero'] .brandName {
+  color: #f4f5ff;
+}
+.header[data-theme='hero'] .brandTagline {
+  color: #71ccef;
+}
+.header[data-theme='hero'] :global(.mobile-toggle) {
+  background: #ffffff08;
+  border-color: #7888a366;
+  color: #f4f5ff;
+}
+.header[data-theme='hero'] :global(.brand):focus-visible,
+.header[data-theme='hero'] :global(.mobile-toggle):focus-visible {
+  outline-color: var(--color-accent);
+}
+@media (min-width: 1201px) {
+  .header :global(.navigation) > :global(.button) {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .header[data-theme='hero'] .searchTrigger {
+    color: #e7ebfa;
+    background: #ffffff08;
+    border-color: #7888a366;
+  }
+  .header[data-theme='hero'] .searchTrigger:hover {
+    background: #ffffff12;
+    border-color: #a9a1ec;
+  }
+  .header[data-theme='hero'] .searchTrigger:focus-visible {
+    outline-color: var(--color-accent);
+  }
+  .header[data-theme='hero'] :global(.navigation) > a:not(:global(.button)):hover,
+  .header[data-theme='hero'] :global(.nav-disclosure) > button:hover,
+  .header[data-theme='hero'] :global(.navigation .active) {
+    color: var(--color-lavender);
+  }
+  .header[data-theme='hero'] :global(.navigation) > :global(.button) {
+    background: #eeecff;
+    color: #25205b;
+    border-color: #eeecff;
+    box-shadow: none;
+  }
+  .header[data-theme='hero'] :global(.navigation) > :global(.button):hover {
+    background: white;
+  }
+  .header[data-theme='hero'] :global(.navigation) > a:focus-visible,
+  .header[data-theme='hero'] :global(.nav-disclosure) > button:focus-visible {
+    outline-color: var(--color-accent);
+  }
+}
+@media (max-width: 1200px) {
+  .header :global(.mobile-toggle) {
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    background: white;
+    border-radius: 3px;
+    min-width: 44px;
+    height: 44px;
+  }
+  .header :global(.nav-wrap) {
+    height: 100%;
+  }
+  .header :global(.navigation) {
+    display: none;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    right: 0;
+    max-height: calc(100dvh - 80px);
+    overflow: auto;
+    background: white;
+    border-bottom: 1px solid var(--line);
+    padding: 24px;
+    align-items: stretch;
+    color: var(--color-text);
+  }
+  .header :global(.navigation.visible) {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .header :global(.navigation) > a:not(:global(.button)) {
+    padding: 12px 0;
+  }
+  .header :global(.navigation) :global(.button) {
+    margin-top: 15px;
+  }
+  .header :global(.nav-disclosure) > button {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .mobileSearch {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+    padding: 0 14px;
+    min-height: 48px;
+    margin-bottom: 8px;
+  }
+  .desktopSearch {
+    display: none;
+  }
+  .header :global(.navigation) {
+    color: var(--color-text);
+  }
+}
+
+@media (max-width: 480px) {
+  .header[data-scroll-header] {
+    --header-brand-symbol-size: 44px;
+    --header-brand-name-size: clamp(14px, 3.9vw, 16px);
+    --header-brand-tagline-size: 11.5px;
+  }
+  .header .brand {
+    gap: 9px;
+  }
+  .brandName {
+    letter-spacing: 0.07em;
+  }
+  .brandTagline {
+    letter-spacing: 0.28em;
+  }
+}
+@media (max-width: 350px) {
+  .header[data-scroll-header] {
+    --header-brand-symbol-size: 40px;
+    --header-brand-name-size: 12px;
+    --header-brand-tagline-size: 10.5px;
+  }
+  .brandName {
+    letter-spacing: 0.04em;
+  }
+  .brandTagline {
+    letter-spacing: 0.25em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .header::before {
+    transition: none;
+  }
+}
+@media print {
+  .spacer,
+  .header {
+    display: none;
+  }
+}

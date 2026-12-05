@@ -1,0 +1,108 @@
+.diagram {
+  margin-top: 40px;
+  padding: 24px;
+  background: var(--color-concept-surface);
+  border: 1px solid var(--color-concept-border);
+  border-radius: var(--radius-card);
+  position: relative;
+}
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-primary);
+}
+.heading svg,
+.core svg {
+  flex-shrink: 0;
+}
+.heading span {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+.inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding-top: 24px;
+}
+.inputs span {
+  display: grid;
+  place-items: center;
+  padding: 14px 8px;
+  border: 1px solid var(--color-concept-input-border);
+  background: var(--color-surface);
+  text-align: center;
+  font-size: 13px;
+  border-radius: 8px;
+}
+.lines {
+  height: 28px;
+  width: 54%;
+  margin-inline: auto;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--color-concept-line);
+  position: relative;
+}
+.lines i {
+  display: block;
+  height: 100%;
+  width: 1px;
+  background: var(--color-concept-line);
+}
+.lines::after {
+  content: '';
+  position: absolute;
+  height: 20px;
+  width: 1px;
+  left: 50%;
+  top: 100%;
+  background: var(--color-concept-line);
+}
+.core {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 22px;
+  margin-top: 20px;
+  background: var(--color-primary);
+  color: var(--color-surface);
+  border-radius: var(--radius-control);
+}
+.core strong {
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.diagram > p {
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  margin-top: 18px;
+  color: var(--color-secondary);
+}
+@media (max-width: 760px) {
+  .diagram {
+    max-width: 520px;
+    margin-top: 32px;
+  }
+}
+@media (max-width: 480px) {
+  .diagram {
+    padding: 20px;
+  }
+  .heading span {
+    font-size: 8px;
+  }
+  .inputs {
+    gap: 16px;
+  }
+  .inputs span {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "source": "public/images/CodifikaLogo.png",
+  "sourceWidth": 1280,
+  "sourceHeight": 1296,
+  "sourceSha256": "f32cc5b2231fb1d9ac01650eea26a03ebef6972863fc247b1e7262e277a7a16f",
+  "mask": {
+    "width": 128,
+    "height": 130,
+    "points": 7072,
+    "packedBytes": 2080
+  },
+  "output": "public/images/hero-codifika-particles.svg",
+  "svgBytes": 11320,
+  "svgSha256": "0450586f9c8316a9110850d0428c44c3166620cd15b95cb8624837cf9d154bd1",
+  "palette": {
+    "blue": "#2f70c4",
+    "cyan": "#0698d3",
+    "highlight": "#a7ddf1"
+  },
+  "provenance": "Official user-owned Codifika symbol already in repository. Geometry sampled from alpha; colors from the authorized SVG gradient. Originals unchanged. No new bitmap, external resource or image generation."
+}

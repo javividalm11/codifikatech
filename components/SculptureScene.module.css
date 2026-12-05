@@ -1,0 +1,68 @@
+.scene {
+  position: absolute;
+  inset: 0;
+}
+.scene > img {
+  transition: opacity 600ms ease;
+}
+.canvasHost {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 600ms ease;
+  mask-image: radial-gradient(ellipse at 50% 50%, black 54%, transparent 82%);
+}
+.canvasHost canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.scene[data-sculpture-state='ready'] > img {
+  opacity: 0;
+}
+.scene[data-sculpture-state='ready'] .canvasHost {
+  opacity: 1;
+}
+.motionControl {
+  position: absolute;
+  z-index: 2;
+  right: max(24px, calc((100% - 1200px) / 2));
+  bottom: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #697293;
+  border-radius: 8px;
+  background: #0b1023e8;
+  color: #e8e5ff;
+  font-size: 14px;
+  cursor: pointer;
+}
+.motionControl:hover {
+  background: #272544;
+  border-color: var(--color-lavender);
+}
+.motionControl:disabled {
+  cursor: progress;
+  opacity: 0.8;
+}
+.motionControl:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+@media (max-width: 760px) {
+  .motionControl {
+    right: 16px;
+    top: 0;
+    bottom: auto;
+    padding-inline: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene > img,
+  .canvasHost {
+    transition: none;
+  }
+}

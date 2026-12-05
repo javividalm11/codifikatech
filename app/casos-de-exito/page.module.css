@@ -1,0 +1,17 @@
+.intro > p:last-of-type {
+  max-width: 720px;
+  margin-top: 26px;
+  font-size: 18px;
+  line-height: 1.7;
+}
+.intro :global(.text-link) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+@media (max-width: 760px) {
+  .intro > p:last-of-type {
+    font-size: 16px;
+  }
+}

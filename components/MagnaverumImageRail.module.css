@@ -1,0 +1,152 @@
+.rail {
+  --rail-gap: clamp(16px, 2vw, 28px);
+  --rail-item-width: clamp(180px, 17vw, 250px);
+  --rail-columns: 5;
+  --rail-duration: 44s;
+  min-width: 0;
+}
+.stories {
+  --rail-item-width: clamp(210px, 23vw, 320px);
+  --rail-columns: 4;
+  --rail-duration: 48s;
+}
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-block: -16px 16px;
+}
+.control {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+}
+.control:hover {
+  border-color: var(--color-primary);
+}
+.viewport {
+  min-width: 0;
+  overflow: hidden;
+}
+.track {
+  width: 100%;
+}
+.group {
+  display: grid;
+  grid-template-columns: repeat(var(--rail-columns), minmax(0, 1fr));
+  gap: var(--rail-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  min-width: 0;
+}
+.item a {
+  display: block;
+  border-radius: 10px;
+}
+.item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+}
+.duplicate {
+  display: none;
+}
+.rail[data-mode='animated'] .track {
+  display: flex;
+  width: max-content;
+  animation: magna-flow var(--rail-duration) linear infinite;
+  animation-play-state: paused;
+}
+.rail[data-mode='animated'] .group {
+  display: flex;
+  flex-shrink: 0;
+  padding-inline-end: var(--rail-gap);
+}
+.rail[data-mode='animated'] .item {
+  width: var(--rail-item-width);
+  flex: 0 0 var(--rail-item-width);
+}
+.rail[data-play='running'] .track {
+  animation-play-state: running;
+  will-change: transform;
+}
+.stories[data-mode='animated'] .track {
+  animation-direction: reverse;
+}
+.rail:has(a:focus) .track {
+  animation-play-state: paused;
+}
+/* Keyboard navigation exposes every original link in a stationary grid. */
+.rail:has(a:focus-visible) .viewport {
+  overflow: visible;
+}
+.rail:has(a:focus-visible) .track {
+  display: block;
+  width: 100%;
+  transform: none !important;
+}
+.rail:has(a:focus-visible) .group {
+  display: grid;
+  padding: 0;
+}
+.rail:has(a:focus-visible) .item {
+  width: auto;
+}
+.rail:has(a:focus-visible) .duplicate {
+  display: none;
+}
+@media (hover: hover) {
+  .rail:hover .track {
+    animation-play-state: paused;
+  }
+}
+@keyframes magna-flow {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (max-width: 1000px) {
+  .rail {
+    --rail-columns: 3;
+  }
+  .stories {
+    --rail-columns: 2;
+  }
+}
+@media (max-width: 600px) {
+  .rail {
+    --rail-columns: 2;
+  }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .rail .toolbar,
+  .rail .duplicate {
+    display: none !important;
+  }
+  .rail .track {
+    display: block !important;
+    width: 100% !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .rail .group {
+    display: grid !important;
+    padding: 0 !important;
+  }
+  .rail .item {
+    width: auto !important;
+  }
+}

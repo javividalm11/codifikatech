@@ -1,0 +1,122 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 24px;
+  border: 0;
+  background: radial-gradient(ellipse at 50% 35%, #183c56, #091c2a 70%);
+  color: #f3f7fa;
+  overscroll-behavior: contain;
+  animation: portal-enter 220ms ease-out both;
+}
+.overlay[open] {
+  display: grid;
+  place-items: center;
+}
+.overlay::backdrop {
+  background: #091c2a;
+}
+.content {
+  width: min(100%, 440px);
+  text-align: center;
+}
+.symbol {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 108px;
+  height: 108px;
+  margin: 0 auto 30px;
+}
+.symbol::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid #82c9f733;
+  border-top: 2px solid #91d4ff;
+  border-radius: 50%;
+  animation: portal-orbit 1.25s linear infinite;
+}
+.symbol img {
+  width: 64px;
+  height: auto;
+}
+.eyebrow {
+  color: #a1c8e6;
+  font-size: 11px;
+  letter-spacing: 0.17em;
+  font-weight: 600;
+}
+.content h2 {
+  margin: 16px 0 12px;
+  font-size: clamp(24px, 4vw, 32px);
+  line-height: 1.2;
+}
+.content > p[role='status'] {
+  color: #b6ccdd;
+  font-size: 15px;
+}
+.track {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  width: 160px;
+  height: 3px;
+  margin: 28px auto 18px;
+  border-radius: 4px;
+  background: #88bfe62b;
+}
+.track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #a1c8e6;
+  transform: translateX(-100%);
+  animation: portal-progress 1.15s ease-in-out infinite;
+}
+.content button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid #a1c8e64d;
+  border-radius: 8px;
+  background: transparent;
+  color: #d9e9f5;
+  font-size: 14px;
+}
+.content button:focus-visible {
+  outline: 3px solid #a1c8e6;
+  outline-offset: 4px;
+}
+@keyframes portal-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes portal-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes portal-progress {
+  to {
+    transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .symbol::before,
+  .track::after {
+    animation: none;
+  }
+  .track::after {
+    transform: none;
+    opacity: 0.5;
+  }
+}

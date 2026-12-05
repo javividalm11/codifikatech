@@ -1,0 +1,39 @@
+.hubIcon,
+.nodeIcon {
+  display: block;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.hubIcon {
+  width: 64px;
+  height: 64px;
+}
+
+.nodeIcon {
+  width: 60px;
+  height: 60px;
+  transition: filter 0.4s;
+}
+
+:global(.is-isolated) .nodeIcon {
+  filter: grayscale(0.8);
+}
+
+@media (max-width: 760px) {
+  .hubIcon {
+    width: 58px;
+    height: 58px;
+  }
+
+  .nodeIcon {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nodeIcon {
+    transition: none;
+  }
+}

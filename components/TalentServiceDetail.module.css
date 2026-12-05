@@ -1,0 +1,427 @@
+.page {
+  background: var(--color-surface);
+}
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+  padding-block: 48px 80px;
+}
+.heroCopy {
+  min-width: 0;
+}
+.hero h1 {
+  margin: 22px 0;
+  font-size: clamp(54px, 6.5vw, 88px);
+  letter-spacing: -0.055em;
+  font-weight: 550;
+}
+.hero h1 > span {
+  color: var(--color-primary);
+}
+.hero h2 {
+  font-size: clamp(28px, 2.8vw, 38px);
+  line-height: 1.15;
+  font-weight: 550;
+}
+.hero h2 > span,
+.approach h2 > span,
+.workflow h2 > span {
+  display: block;
+}
+.heroCopy > p {
+  margin-top: 25px;
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-secondary);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 32px;
+}
+.page :global(.button),
+.page :global(.text-link) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.page :global(.text-link) {
+  min-height: 44px;
+}
+.page :global(.text-link):hover {
+  opacity: 1;
+  color: var(--color-primary-hover);
+}
+.heroVisual {
+  min-width: 0;
+  background: var(--color-concept-surface);
+  border: 1px solid var(--color-concept-border);
+  border-radius: 24px;
+  overflow: hidden;
+}
+.heroVisual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+}
+.context,
+.editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+}
+.context {
+  padding-block: 56px 80px;
+  border-top: 1px solid var(--color-border);
+}
+.context h2 {
+  margin-top: 18px;
+  font-size: clamp(28px, 3vw, 40px);
+}
+.context > div > p:not(:global(.eyebrow)) {
+  color: var(--color-secondary);
+  font-size: 18px;
+  line-height: 1.75;
+}
+.context > div > p + p {
+  margin-top: 18px;
+}
+.approach {
+  padding-block: 80px;
+  background: var(--color-concept-surface);
+  scroll-margin-top: calc(var(--site-header-height) + 20px);
+}
+.approach h2,
+.workflow h2,
+.discussion h2 {
+  margin-block: 20px 28px;
+  font-size: clamp(34px, 3.6vw, 48px);
+  line-height: 1.15;
+  font-weight: 550;
+}
+.diagram {
+  margin-top: 40px;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--color-concept-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+}
+.teamRoles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  position: relative;
+  padding-bottom: 32px;
+}
+.teamRoles::after {
+  content: '';
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: 0;
+  border-bottom: 1px solid var(--color-concept-line);
+}
+.teamRoles > span {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px 6px;
+  border: 1px solid var(--color-concept-input-border);
+  border-radius: 10px;
+  font-size: 11px;
+  text-align: center;
+  background: var(--color-surface);
+}
+.teamRoles > span::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  height: 32px;
+  border-left: 1px solid var(--color-concept-line);
+}
+.teamRoles svg {
+  color: var(--color-primary);
+  width: 25px;
+  height: 25px;
+}
+.projectCore {
+  margin-top: 32px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px 14px;
+  background: var(--color-primary);
+  color: var(--color-surface);
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 16px;
+}
+.projectCore::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  height: 32px;
+  left: 50%;
+  border-left: 1px solid var(--color-concept-line);
+}
+.featureList {
+  border-top: 1px solid var(--color-border);
+}
+.featureList article {
+  display: flex;
+  gap: 20px;
+  padding-block: 28px;
+  border-bottom: 1px solid var(--color-border);
+}
+.featureList article > svg {
+  color: var(--color-primary);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.featureList h3 {
+  font-size: 24px;
+  font-weight: 550;
+}
+.featureList p {
+  margin-top: 12px;
+  color: var(--color-secondary);
+  line-height: 1.75;
+}
+.workflow {
+  padding-block: 80px;
+}
+.workflowHeading {
+  max-width: 650px;
+}
+.workflowHeading > p:not(:global(.eyebrow)) {
+  color: var(--color-secondary);
+  line-height: 1.75;
+}
+.workflowList {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  padding: 0;
+  margin-top: 40px;
+}
+.workflowList li {
+  min-width: 0;
+  border-top: 1px solid var(--color-border);
+  padding-top: 24px;
+}
+.step {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 24px;
+  border-radius: 50%;
+  background: var(--color-concept-surface);
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+.workflowList h3 {
+  font-size: 21px;
+  font-weight: 550;
+}
+.workflowList p {
+  color: var(--color-secondary);
+  font-size: 15px;
+  line-height: 1.75;
+  margin-top: 12px;
+}
+.discussion {
+  padding-block: 72px;
+  background: var(--color-background);
+}
+.discussion p:not(:global(.eyebrow)) {
+  color: var(--color-secondary);
+  line-height: 1.75;
+}
+.discussion ul {
+  padding: 0;
+  list-style: none;
+  margin-bottom: 32px;
+}
+.discussion li {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 18px;
+}
+.discussion li svg {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+.related {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  align-items: center;
+  padding-block: 70px 90px;
+}
+.related h2 {
+  margin-block: 18px;
+}
+.related p:not(:global(.eyebrow)) {
+  max-width: 650px;
+  color: var(--color-secondary);
+  line-height: 1.75;
+}
+.related > a {
+  flex-shrink: 0;
+}
+.hunting .heroVisual {
+  order: -1;
+}
+.hunting .diagram {
+  background: var(--color-midnight);
+  border-color: var(--color-midnight);
+  color: var(--color-surface);
+}
+.searchProfile {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 22px;
+  font-weight: 550;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--color-secondary);
+}
+.searchProfile svg {
+  color: var(--color-brand-cyan);
+  flex-shrink: 0;
+}
+.criteria {
+  display: grid;
+  gap: 12px;
+  margin-top: 26px;
+}
+.criteria > span {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-secondary);
+  border-radius: 8px;
+  font-size: 15px;
+}
+.criteria svg {
+  color: var(--color-brand-cyan);
+}
+.hunting .workflow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+}
+.hunting .workflowList {
+  display: block;
+  margin-top: 0;
+}
+.hunting .workflowList li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 24px;
+  padding-block: 24px;
+}
+.hunting .step {
+  margin-bottom: 0;
+}
+@media (max-width: 900px) {
+  .hero,
+  .context,
+  .editorial,
+  .hunting .workflow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .hero {
+    padding-block: 32px 56px;
+  }
+  .heroVisual {
+    max-width: 700px;
+    width: 100%;
+  }
+  .hunting .heroVisual {
+    order: 0;
+  }
+  .workflowList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .context,
+  .workflow {
+    padding-block: 56px;
+  }
+  .approach,
+  .discussion {
+    padding-block: 56px;
+  }
+}
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: clamp(52px, 13vw, 70px);
+  }
+  .hero h2 {
+    font-size: 29px;
+  }
+  .heroCopy > p,
+  .context > div > p:not(:global(.eyebrow)) {
+    font-size: 16px;
+  }
+  .actions {
+    gap: 16px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .diagram {
+    padding: 20px 14px;
+  }
+  .teamRoles {
+    gap: 6px;
+  }
+  .teamRoles > span {
+    padding-inline: 3px;
+    font-size: 10px;
+  }
+  .projectCore {
+    font-size: 14px;
+  }
+  .workflowList {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .workflowList li {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 20px;
+  }
+  .step {
+    margin-bottom: 0;
+  }
+  .related {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: 56px;
+    gap: 24px;
+  }
+  .discussion li {
+    font-size: 16px;
+  }
+}

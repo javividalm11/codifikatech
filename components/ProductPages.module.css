@@ -1,0 +1,513 @@
+.directoryHero {
+  padding-block: clamp(44px, 6vw, 90px);
+  border-bottom: 1px solid var(--color-border);
+}
+.directoryHero h1 {
+  font-size: clamp(40px, 5.8vw, 80px);
+  line-height: 1.07;
+  letter-spacing: -0.055em;
+  max-width: 1050px;
+  margin: 22px 0 36px;
+  font-weight: 550;
+}
+.directoryHero h1 span,
+.sectionTitle h2 span {
+  color: var(--color-primary);
+}
+.directoryIntro {
+  display: flex;
+  gap: 40px;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.directoryIntro p {
+  max-width: 650px;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--color-secondary);
+}
+.directoryIntro a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.directoryIntro a {
+  flex-shrink: 0;
+}
+.directoryHero :global(.text-link):hover,
+.productHero :global(.text-link):hover,
+.licensing :global(.text-link):hover,
+.fit :global(.text-link):hover {
+  opacity: 1;
+  color: var(--color-primary-hover);
+}
+.categoryNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-block: 30px;
+}
+.categoryNav a {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  min-height: 44px;
+  border: 1px solid var(--color-border);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  background: var(--color-surface);
+  transition:
+    color var(--duration),
+    border-color var(--duration);
+}
+.categoryNav a:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.groups {
+  padding-bottom: 60px;
+  scroll-margin-top: calc(var(--site-header-height) + 24px);
+}
+.editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(32px, 5vw, 80px);
+}
+.group {
+  scroll-margin-top: calc(var(--site-header-height) + 24px);
+  padding-block: 64px 72px;
+  border-bottom: 1px solid var(--color-border);
+}
+.groupHeading,
+.sectionTitle {
+  min-width: 0;
+}
+.groupHeading h2 {
+  font-size: clamp(32px, 3.4vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  margin: 0 0 20px;
+  font-weight: 550;
+}
+.groupIntro > p:not(:global(.eyebrow)) {
+  max-width: 420px;
+  color: var(--color-secondary);
+  font-size: 17px;
+  line-height: 1.7;
+}
+.productList,
+.benefitList,
+.licenseList {
+  min-width: 0;
+  border-top: 1px solid var(--color-border);
+}
+.productRow {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 88px 18px;
+  align-items: center;
+  column-gap: 20px;
+  padding-block: 26px;
+  border-bottom: 1px solid var(--color-border);
+  transition: background var(--duration);
+}
+.productArticle {
+  scroll-margin-top: calc(var(--site-header-height) + 24px);
+}
+.productRow:hover {
+  background: var(--color-concept-surface);
+}
+.rowImage {
+  overflow: hidden;
+  border-radius: 8px;
+  width: 96px;
+  height: 76px;
+  background: var(--color-background);
+}
+.rowImage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration);
+}
+.productRow:hover .rowImage img {
+  transform: scale(1.03);
+}
+.rowCopy {
+  min-width: 0;
+}
+.rowCopy h3 {
+  font-size: clamp(21px, 1.8vw, 25px);
+  line-height: 1.2;
+  font-weight: 550;
+  letter-spacing: -0.025em;
+  margin-bottom: 9px;
+}
+.rowCopy p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--color-secondary);
+}
+.rowMeta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  min-height: 34px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--color-secondary);
+  text-align: center;
+}
+.rowMeta img {
+  display: block;
+  max-width: 100%;
+  max-height: 34px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.rowArrow {
+  color: var(--color-primary);
+}
+.explanation {
+  padding-block: 60px 100px;
+  max-width: 850px;
+}
+.explanation h2 {
+  font-size: clamp(32px, 4vw, 50px);
+  letter-spacing: -0.04em;
+  margin: 20px 0;
+}
+.explanation p:not(:global(.eyebrow)) {
+  color: var(--color-secondary);
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+.productHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(30px, 5vw, 80px);
+  padding-block: 40px 80px;
+}
+.productHero h1 {
+  font-size: clamp(40px, 4.5vw, 68px);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  font-weight: 550;
+  margin: 20px 0;
+}
+.productHero h2 {
+  font-size: clamp(24px, 2.3vw, 34px);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  font-weight: 500;
+  margin-bottom: 22px;
+  color: var(--color-primary);
+}
+.productHero p {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--color-secondary);
+  max-width: 550px;
+}
+.brand {
+  width: 160px;
+  height: 64px;
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+}
+.brand img {
+  max-width: 100%;
+  max-height: 60px;
+  object-fit: contain;
+}
+.heroImage {
+  margin: 0;
+  min-width: 0;
+}
+.heroImage > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.heroImage figcaption {
+  font-size: 11px;
+  color: var(--color-secondary);
+  line-height: 1.6;
+  margin-top: 10px;
+}
+.actions {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+.actions a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.benefits {
+  padding-block: 72px 96px;
+  border-top: 1px solid var(--color-border);
+}
+.sectionTitle h2 {
+  font-size: clamp(34px, 3.5vw, 50px);
+  font-weight: 550;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  margin: 16px 0 24px;
+}
+.sectionTitle > p:not(:global(.eyebrow)) {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--color-secondary);
+}
+.benefitRow {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 24px;
+  padding-block: 30px;
+  border-bottom: 1px solid var(--color-border);
+}
+.number {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-concept-border);
+  border-radius: 10px;
+  background: var(--color-concept-surface);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+.benefitRow h3,
+.licenseList h3 {
+  font-size: clamp(22px, 2vw, 26px);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin-bottom: 12px;
+  font-weight: 550;
+}
+.benefitRow p,
+.licenseList p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-secondary);
+}
+.licensing {
+  background: var(--color-background);
+  padding-block: 88px;
+  scroll-margin-top: calc(var(--site-header-height) + 24px);
+  border-block: 1px solid var(--color-border);
+}
+.licenseList article {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 20px;
+  padding-block: 30px;
+  border-bottom: 1px solid var(--color-border);
+}
+.licenseList svg {
+  color: var(--color-primary);
+  margin-top: 4px;
+}
+.sectionTitle > .licenseNote {
+  max-width: 440px;
+  line-height: 1.7;
+  font-size: 14px;
+  margin: 28px 0 18px;
+}
+.licensing a {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+}
+.licensing a svg {
+  flex-shrink: 0;
+}
+.fit {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 70px;
+  padding-block: 90px;
+}
+.fit h2 {
+  font-size: 32px;
+  letter-spacing: -0.03em;
+  font-weight: 550;
+  margin: 16px 0 24px;
+}
+.fit p:not(:global(.eyebrow)) {
+  line-height: 1.8;
+  color: var(--color-secondary);
+}
+.fit aside {
+  padding-left: 40px;
+  border-left: 1px solid var(--color-border);
+}
+.fit a {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 24px;
+}
+.related {
+  padding-block: 20px 90px;
+}
+@media (max-width: 1100px) {
+  .editorial {
+    gap: 40px;
+  }
+  .productRow {
+    grid-template-columns: 80px minmax(0, 1fr) 18px;
+    column-gap: 16px;
+    row-gap: 8px;
+  }
+  .rowImage {
+    grid-row: 1/3;
+    width: 80px;
+    height: 68px;
+    align-self: start;
+  }
+  .rowCopy {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .rowMeta {
+    grid-column: 2;
+    grid-row: 2;
+    justify-content: flex-start;
+    min-height: 24px;
+    text-align: left;
+  }
+  .rowMeta img {
+    max-height: 24px;
+  }
+  .rowArrow {
+    grid-column: 3;
+    grid-row: 1/3;
+  }
+  .productHero {
+    gap: 32px;
+  }
+}
+@media (max-width: 900px) {
+  .editorial,
+  .productHero {
+    grid-template-columns: 1fr;
+  }
+  .productHero {
+    padding-top: 24px;
+  }
+  .heroImage > img {
+    aspect-ratio: 3/2;
+  }
+  .productHero > div,
+  .groupHeading,
+  .sectionTitle {
+    max-width: 680px;
+  }
+  .fit {
+    gap: 30px;
+  }
+  .directoryIntro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 24px;
+  }
+}
+@media (max-width: 600px) {
+  .group {
+    padding-block: 40px 48px;
+  }
+  .directoryHero {
+    padding-block: 30px 40px;
+  }
+  .directoryHero h1 {
+    margin-bottom: 24px;
+  }
+  .directoryIntro p,
+  .productHero p {
+    font-size: 16px;
+  }
+  .productRow {
+    grid-template-columns: 72px minmax(0, 1fr) 18px;
+    column-gap: 14px;
+    padding-block: 24px;
+  }
+  .rowImage {
+    width: 72px;
+    height: 62px;
+  }
+  .rowCopy h3 {
+    font-size: 21px;
+  }
+  .rowCopy p {
+    font-size: 14px;
+  }
+  .productHero {
+    padding-bottom: 48px;
+  }
+  .benefits {
+    padding-block: 44px 56px;
+  }
+  .benefitRow {
+    gap: 18px;
+    padding-block: 26px;
+  }
+  .licensing {
+    padding-block: 56px;
+  }
+  .licenseList article {
+    gap: 16px;
+    padding-block: 26px;
+  }
+  .fit {
+    grid-template-columns: 1fr;
+    padding-block: 56px;
+  }
+  .fit aside {
+    padding: 24px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--color-border);
+  }
+  .related {
+    padding-bottom: 56px;
+  }
+  .actions {
+    gap: 18px;
+  }
+  .categoryNav {
+    gap: 8px;
+  }
+  .categoryNav a {
+    font-size: 13px;
+    padding: 10px 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rowImage img,
+  .productRow,
+  .categoryNav a {
+    transition: none;
+  }
+  .productRow:hover .rowImage img {
+    transform: none;
+  }
+}

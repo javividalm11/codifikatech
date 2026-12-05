@@ -1,0 +1,87 @@
+.hero {
+  margin: 0;
+  min-width: 0;
+}
+.hero > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+}
+.hero figcaption {
+  margin-top: 12px;
+  color: var(--color-secondary);
+  font-size: 12px;
+}
+.brand {
+  width: 150px;
+  height: 60px;
+  object-fit: contain;
+  display: block;
+  margin-block: 24px 16px;
+}
+.brand img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.app {
+  padding-block: clamp(48px, 6vw, 88px);
+}
+.heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 140px;
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 36px;
+}
+.heading h2,
+.storyHeading h2 {
+  max-width: 720px;
+  margin-block: 16px 22px;
+  font-size: clamp(30px, 3.5vw, 48px);
+}
+.heading p:not(:global(.eyebrow)),
+.storyHeading > p {
+  max-width: 600px;
+  color: var(--color-secondary);
+}
+.heading .hint {
+  font-size: 13px;
+  margin-top: 16px;
+}
+.portrait {
+  display: block;
+  width: 140px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+}
+.stories {
+  background: var(--color-concept-surface);
+  border-block: 1px solid var(--color-border);
+  padding-block: clamp(48px, 6vw, 80px);
+}
+.storyHeading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.65fr);
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 32px;
+}
+@media (max-width: 1000px) {
+  .storyHeading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+@media (max-width: 600px) {
+  .heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .portrait {
+    display: none;
+  }
+}

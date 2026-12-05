@@ -1,0 +1,120 @@
+.section {
+  padding-block: 20px 80px;
+}
+.section h2 {
+  margin-block: 16px 24px;
+  font-size: clamp(32px, 3.5vw, 48px);
+}
+.intro {
+  color: var(--color-secondary);
+  max-width: 620px;
+}
+.applications {
+  margin-top: 36px;
+  border-top: 1px solid var(--color-border);
+}
+.applications details {
+  border-bottom: 1px solid var(--color-border);
+  scroll-margin-top: calc(var(--site-header-height) + 24px);
+}
+.applications summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 26px;
+  cursor: pointer;
+  font-size: clamp(21px, 2vw, 26px);
+  font-weight: 550;
+  list-style: none;
+}
+.applications summary::-webkit-details-marker {
+  display: none;
+}
+.applications summary svg {
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+.applications details[open] summary svg {
+  transform: rotate(180deg);
+}
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 0.65fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(28px, 5vw, 64px);
+  padding-block: 8px 40px;
+}
+.content figure {
+  margin: 0;
+}
+.content img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.content figcaption {
+  color: var(--color-secondary);
+  font-size: 11px;
+  margin-top: 10px;
+}
+.content h3 {
+  font-size: clamp(24px, 2.5vw, 32px);
+  margin-bottom: 20px;
+}
+.content h4 {
+  margin-block: 28px 10px;
+  font-size: 17px;
+}
+.content p,
+.content li,
+.content dd {
+  color: var(--color-secondary);
+  font-size: 15px;
+  line-height: 1.8;
+}
+.content ul {
+  padding-left: 20px;
+}
+.content li + li {
+  margin-top: 12px;
+}
+.content strong,
+.content dt {
+  color: var(--ink);
+  font-weight: 600;
+}
+.content dl {
+  margin-block: 0;
+}
+.content dl > div + div {
+  margin-top: 16px;
+}
+.content dd {
+  margin: 6px 0 0;
+}
+.content .note {
+  padding-top: 24px;
+  margin-top: 24px;
+  border-top: 1px solid var(--color-border);
+}
+.content :global(.text-link) {
+  margin-top: 20px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.content :global(.text-link):hover {
+  opacity: 1;
+  color: var(--color-primary-hover);
+}
+@media (max-width: 900px) {
+  .content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .content figure {
+    max-width: 540px;
+  }
+}
