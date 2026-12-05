@@ -29,12 +29,20 @@
   --radius-card: 16px;
   --radius-control: 10px;
   --duration: 180ms;
-  --site-header-height: 94px;
+  --site-header-height: 128px;
 }
-@media (max-width: 1200px) {
+@media (min-width: 1201px) and (max-width: 1799px) {
+  :root {
+    --site-header-height: 188px;
+  }
+}
+@media (max-width: 480px) {
   :root {
     --site-header-height: 80px;
   }
+}
+html {
+  scroll-padding-top: calc(var(--site-header-height) + 6px);
 }
 @media print {
   :root {

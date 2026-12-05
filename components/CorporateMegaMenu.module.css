@@ -27,9 +27,9 @@
 }
 .backdrop {
   position: fixed;
-  inset: 94px 0 0;
+  inset: var(--site-header-height) 0 0;
   width: 100%;
-  height: calc(100dvh - 94px);
+  height: calc(100dvh - var(--site-header-height));
   border: 0;
   background: #101c3038;
   backdrop-filter: blur(3px);
@@ -39,11 +39,11 @@
 }
 .panel {
   position: fixed;
-  top: 94px;
+  top: var(--site-header-height);
   left: 50%;
   transform: translateX(-50%);
   width: min(1280px, calc(100vw - 2 * var(--space)));
-  max-height: calc(100dvh - 110px);
+  max-height: calc(100dvh - var(--site-header-height) - 16px);
   display: flex;
   flex-direction: column;
   overflow: hidden;

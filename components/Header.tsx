@@ -191,8 +191,8 @@ function HeaderContent({ path }: { path: string }) {
             className={headerStyles.brandSymbol}
             src="/images/codifika-symbol-hd.webp"
             alt=""
-            width={52}
-            height={52}
+            width={104}
+            height={104}
             loading="eager"
             unoptimized
           />

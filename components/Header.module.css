@@ -2,9 +2,11 @@
   height: var(--site-header-height);
 }
 .header[data-scroll-header] {
-  --header-brand-symbol-size: 52px;
-  --header-brand-name-size: 16px;
-  --header-brand-tagline-size: 12px;
+  --header-brand-symbol-size: 104px;
+  --header-brand-name-size: 32px;
+  --header-brand-tagline-size: 24px;
+  --header-brand-gap: 28px;
+  --header-brand-line-gap: 10px;
   position: fixed;
   top: 0;
   left: 0;
@@ -45,10 +47,12 @@
 }
 .header :global(.nav-wrap) {
   height: 100%;
+  width: min(1760px, calc(100% - var(--space) * 2));
+  gap: 24px;
 }
 .header .brand {
   flex-shrink: 0;
-  gap: 14px;
+  gap: var(--header-brand-gap);
   min-height: var(--header-brand-symbol-size);
   letter-spacing: normal;
 }
@@ -60,7 +64,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: var(--header-brand-line-gap);
   font-family: var(--font-body), Arial, sans-serif;
   white-space: nowrap;
 }
@@ -121,17 +125,16 @@
     display: inline-block;
   }
 }
-@media (min-width: 1201px) and (max-width: 1380px) {
-  .header :global(.navigation),
-  .header .navigationTriggers {
-    gap: 12px;
+@media (min-width: 1201px) and (max-width: 1799px) {
+  .header :global(.nav-wrap) {
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 8px;
   }
-  .desktopSearch {
-    padding: 0;
-    width: 44px;
-  }
-  .desktopSearch span {
-    display: none;
+  .header :global(.navigation) {
+    width: 100%;
+    justify-content: flex-end;
   }
 }
 
@@ -187,6 +190,13 @@
   }
 }
 @media (max-width: 1200px) {
+  .header[data-scroll-header] {
+    --header-brand-symbol-size: clamp(52px, 11.55vw, 104px);
+    --header-brand-name-size: clamp(16px, 3.55vw, 32px);
+    --header-brand-tagline-size: clamp(12px, 2.66vw, 24px);
+    --header-brand-gap: clamp(14px, 3.11vw, 28px);
+    --header-brand-line-gap: clamp(5px, 1.11vw, 10px);
+  }
   .header :global(.mobile-toggle) {
     display: grid;
     place-items: center;
@@ -202,10 +212,10 @@
   .header :global(.navigation) {
     display: none;
     position: absolute;
-    top: 80px;
+    top: var(--site-header-height);
     left: 0;
     right: 0;
-    max-height: calc(100dvh - 80px);
+    max-height: calc(100dvh - var(--site-header-height));
     overflow: auto;
     background: white;
     border-bottom: 1px solid var(--line);
@@ -245,13 +255,15 @@
 }
 
 @media (max-width: 480px) {
+  .header :global(.nav-wrap) {
+    gap: 8px;
+  }
   .header[data-scroll-header] {
     --header-brand-symbol-size: 44px;
     --header-brand-name-size: clamp(14px, 3.9vw, 16px);
     --header-brand-tagline-size: 11.5px;
-  }
-  .header .brand {
-    gap: 9px;
+    --header-brand-gap: 9px;
+    --header-brand-line-gap: 5px;
   }
   .brandName {
     letter-spacing: 0.07em;
