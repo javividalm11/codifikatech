@@ -11,7 +11,7 @@ import {
   productThumbnail,
   productBrand,
 } from './products';
-export type MenuMode = 'services' | 'products' | 'solutions' | 'partners' | 'resources';
+export type MenuMode = 'services' | 'products' | 'partners' | 'resources';
 type NavigationItem = Pick<
   Offering,
   'slug' | 'name' | 'category' | 'intro' | 'features' | 'partner'
@@ -32,29 +32,38 @@ export const corporateNavigation: Record<
 > = {
   products: {
     label: 'Productos',
-    title: 'Productos que responden a tu operación.',
+    title: 'Tecnología que responde a tu operación.',
     href: '/productos',
-    action: 'Ver todos los productos',
-    groups: productCategories.map((category) => ({
-      id: `product-${category.slug}`,
-      name: category.name,
-      description: category.description,
-      href: productCategoryHref(category),
-      items: products
-        .filter((product) => product.category === category.slug)
-        .map((product) => {
-          const brand = productBrand(product);
-          return {
-            slug: product.slug,
-            name: product.name,
-            category: category.name,
-            intro: product.intro,
-            features: product.benefits.map(([title]) => title),
-            href: productPath(product),
-            ...(brand ? { logo: { slug: brand.slug, name: brand.name } } : {}),
-          };
-        }),
-    })),
+    action: 'Ver catálogo de productos',
+    groups: [
+      ...productCategories.map((category) => ({
+        id: `product-${category.slug}`,
+        name: category.name,
+        description: category.description,
+        href: productCategoryHref(category),
+        items: products
+          .filter((product) => product.category === category.slug)
+          .map((product) => {
+            const brand = productBrand(product);
+            return {
+              slug: product.slug,
+              name: product.name,
+              category: category.name,
+              intro: product.intro,
+              features: product.benefits.map(([title]) => title),
+              href: productPath(product),
+              ...(brand ? { logo: { slug: brand.slug, name: brand.name } } : {}),
+            };
+          }),
+      })),
+      {
+        id: 'inteligencia-artificial',
+        name: 'Inteligencia artificial',
+        description: 'Conocimiento y atención interna.',
+        href: '/soluciones/inteligencia-artificial',
+        items: select(['harmony', 'claude']),
+      },
+    ],
   },
   services: {
     label: 'Servicios',
@@ -87,27 +96,6 @@ export const corporateNavigation: Record<
         items: linked(services.filter((item) => item.category === 'Recursos humanos')),
       },
     ],
-  },
-  solutions: {
-    label: 'Soluciones',
-    title: 'Cada reto, su tecnología.',
-    href: '/soluciones',
-    action: 'Explorar el catálogo completo',
-    groups: [...new Set(partners.map((x) => x.category))].map((name, i) => ({
-      id: `solucion-${i}`,
-      name,
-      description: (
-        {
-          'Identidad y antifraude': 'Verificación de identidad y análisis de voz.',
-          'Seguridad física': 'Protección y gestión de espacios.',
-          'CRM y ventas': 'Relaciones comerciales y colaboración.',
-          'Recursos humanos': 'Personas, asistencia y desarrollo.',
-          'Inteligencia artificial': 'Conocimiento y atención interna.',
-          'Soluciones especializadas': 'Seguros, educación y atención institucional.',
-        } as Record<string, string>
-      )[name],
-      items: linked(partners.filter((x) => x.category === name)),
-    })),
   },
   partners: {
     label: 'Partners',

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Check, Layers } from 'lucide-react';
 import { solutionContexts } from '@/lib/solution-content';
 import { categoryPath } from '@/lib/catalog';
+import { serviceImages } from '@/lib/service-images';
 import { Offering, offerings, offeringPath } from '@/lib/content';
 import { CTA, Breadcrumb } from './Common';
 import PartnerLogo from './PartnerLogo';
@@ -12,6 +13,7 @@ import MagnaverumShowcase, { MagnaverumHero } from './MagnaverumShowcase';
 import magnaverumStyles from './MagnaverumShowcase.module.css';
 export default function Detail({ item: x }: { item: Offering }) {
   const Icon = offeringIcons[x.slug] || Layers;
+  const serviceImage = !x.partner ? serviceImages[x.slug] : undefined;
   const context = solutionContexts[x.slug];
   const related = offerings
     .filter((o) => o.slug !== x.slug && (o.category === x.category || o.slug === 'integraciones'))
@@ -72,14 +74,11 @@ export default function Detail({ item: x }: { item: Offering }) {
               </>
             ) : (
               <Image
-                src={
-                  ['integraciones', 'nube', 'soporte'].includes(x.slug)
-                    ? '/images/digital-core.webp'
-                    : '/images/hero.webp'
-                }
-                alt="Visualización conceptual de tecnología conectada"
-                width={1536}
-                height={1024}
+                src={serviceImage?.src || '/images/hero.webp'}
+                alt={serviceImage?.alt || 'Visualización conceptual de tecnología conectada'}
+                width={serviceImage?.width || 1536}
+                height={serviceImage?.height || 1024}
+                style={{ objectPosition: serviceImage?.position || '50% 50%' }}
                 sizes="(max-width:760px) 100vw,45vw"
               />
             )}

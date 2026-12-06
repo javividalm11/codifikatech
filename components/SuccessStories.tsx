@@ -36,7 +36,7 @@ export default function SuccessStories({
                 <div className={styles.body}>
                   <p className={styles.topic}>{story.topic}</p>
                   <h3>{story.name}</h3>
-                  {!preview && <p className={styles.description}>{story.description}</p>}
+                  <p className={styles.description}>{story.description}</p>
                   {preview && (
                     <span className={styles.read}>
                       Conocer colaboración <ArrowUpRight size={17} aria-hidden="true" />

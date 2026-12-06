@@ -40,16 +40,28 @@ test('product destinations and legacy category aliases resolve, while invalid pa
   }
   assert.equal(new Set(products.map(productImage)).size, products.length);
 });
-test('products navigation links catalogue sections and individual licensing pages', () => {
+test('unified navigation preserves product destinations and AI platforms without duplicates', () => {
+  assert.equal(corporateNavigation.products.label, 'Productos');
   const groups = corporateNavigation.products.groups;
+  const productGroups = groups.filter((group) => group.id.startsWith('product-'));
   assert.deepEqual(
-    groups.map((item) => item.href),
+    productGroups.map((item) => item.href),
     productCategories.map(productCategoryHref),
   );
   assert.deepEqual(
-    groups.flatMap((item) => item.items.map((product) => product.href)),
+    productGroups.flatMap((item) => item.items.map((product) => product.href)),
     products.map(productPath),
   );
+  const ai = groups.find((group) => group.id === 'inteligencia-artificial');
+  assert.equal(ai.href, '/soluciones/inteligencia-artificial');
+  assert.deepEqual(
+    ai.items.map((item) => item.href),
+    ['/partners/harmony', '/partners/claude'],
+  );
+  const menuHrefs = groups.flatMap((group) => group.items.map((item) => item.href));
+  assert.equal(new Set(menuHrefs).size, menuHrefs.length);
+  assert.equal(corporateNavigation.solutions, undefined);
+  assert.equal(corporateNavigation.partners.href, '/partners');
   assert.ok(
     searchSite('identidad con datos').some(
       (item) => item.href === '/productos/scraping/identidad-con-datos',

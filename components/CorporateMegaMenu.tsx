@@ -1,6 +1,7 @@
 'use client';
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { useMediaQuery } from '@/lib/client-state';
+import { useMenuTransition } from '@/lib/use-menu-transition';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Check, X } from 'lucide-react';
@@ -27,6 +28,9 @@ export default function CorporateMegaMenu({
   const group = menu.groups[groupIndex];
   const [featuredSlug, setFeaturedSlug] = useState(group.items[0].slug);
   const featured = group.items.find((x) => x.slug === featuredSlug) || group.items[0];
+  const { displayedValue: displayedGroup, leaving: groupLeaving } = useMenuTransition(group);
+  const { displayedValue: displayedFeatured, leaving: previewLeaving } =
+    useMenuTransition(featured);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const horizontal = useMediaQuery('(max-width: 600px)');
   function select(index: number) {
@@ -81,6 +85,7 @@ export default function CorporateMegaMenu({
                   buttons.current[index] = el;
                 }}
                 className={styles.category}
+                style={{ '--menu-order': index } as CSSProperties}
                 onClick={() => select(index)}
                 onKeyDown={(event) => navigateCategories(event, index)}
               >
@@ -92,29 +97,37 @@ export default function CorporateMegaMenu({
         </div>
         <div
           role="tabpanel"
+          key={displayedGroup.id}
           id="corporate-category-panel"
-          aria-labelledby={`corporate-category-${group.id}`}
+          aria-labelledby={`corporate-category-${displayedGroup.id}`}
           className={styles.catalog}
+          data-content-state={groupLeaving ? 'leaving' : 'entered'}
+          inert={groupLeaving}
         >
           <div className={styles.catalogHeading}>
             <h3>
-              {group.href ? (
-                <Link href={group.href} onClick={onNavigate}>
-                  {group.name} →
+              {displayedGroup.href ? (
+                <Link href={displayedGroup.href} onClick={onNavigate}>
+                  {displayedGroup.name} →
                 </Link>
               ) : (
-                group.name
+                displayedGroup.name
               )}
             </h3>
             <span>
-              {group.items.length} {group.items.length === 1 ? 'opción' : 'opciones'}
+              {displayedGroup.items.length}{' '}
+              {displayedGroup.items.length === 1 ? 'opción' : 'opciones'}
             </span>
           </div>
-          <div className={`${styles.items} ${group.items.length > 6 ? styles.twoColumns : ''}`}>
-            {group.items.map((item) => {
+          <div
+            className={`${styles.items} ${displayedGroup.items.length > 6 ? styles.twoColumns : ''}`}
+          >
+            {displayedGroup.items.map((item, index) => {
               return (
                 <Link
                   key={item.slug}
+                  data-menu-item
+                  style={{ '--menu-order': index } as CSSProperties}
                   href={item.href}
                   onClick={onNavigate}
                   onPointerEnter={() => setFeaturedSlug(item.slug)}
@@ -149,60 +162,63 @@ export default function CorporateMegaMenu({
         </div>
         <aside
           className={styles.preview}
+          data-content-state={previewLeaving ? 'leaving' : 'entered'}
+          inert={previewLeaving}
           aria-label={mode === 'resources' ? 'Recurso destacado' : 'Solución destacada'}
         >
           <div
-            className={`${styles.previewVisual} ${featured.partner && featured.slug !== 'magnaverum' ? styles.previewLogo : ''} ${featured.slug === 'magnaverum' ? styles.magnaverumPreview : ''} ${serviceNavigationImages[featured.slug] || resourceNavigationImages[featured.slug] ? styles.servicePreview : ''}`}
+            key={`${displayedFeatured.slug}-visual`}
+            className={`${styles.previewVisual} ${displayedFeatured.partner && displayedFeatured.slug !== 'magnaverum' ? styles.previewLogo : ''} ${displayedFeatured.slug === 'magnaverum' ? styles.magnaverumPreview : ''} ${serviceNavigationImages[displayedFeatured.slug] || resourceNavigationImages[displayedFeatured.slug] ? styles.servicePreview : ''}`}
           >
-            {featured.partner && featured.slug !== 'magnaverum' ? (
-              <PartnerLogo slug={featured.slug} name={featured.name} decorative />
+            {displayedFeatured.partner && displayedFeatured.slug !== 'magnaverum' ? (
+              <PartnerLogo slug={displayedFeatured.slug} name={displayedFeatured.name} decorative />
             ) : (
               <Image
-                src={navigationImage(featured)}
-                alt={navigationImageAlt(featured)}
+                src={navigationImage(displayedFeatured)}
+                alt={navigationImageAlt(displayedFeatured)}
                 width={960}
                 height={640}
                 unoptimized
               />
             )}
           </div>
-          <div className={styles.previewCopy}>
+          <div key={`${displayedFeatured.slug}-copy`} className={styles.previewCopy}>
             <p className={styles.kicker}>
               {mode === 'products'
                 ? 'BENEFICIOS Y CONTRATACIÓN'
-                : featured.partner
+                : displayedFeatured.partner
                   ? 'PLATAFORMA DEL PORTAFOLIO'
                   : mode === 'resources'
-                    ? featured.slug === 'casos-de-exito'
+                    ? displayedFeatured.slug === 'casos-de-exito'
                       ? 'EXPERIENCIA CODIFIKA'
-                      : featured.slug === 'portafolio'
+                      : displayedFeatured.slug === 'portafolio'
                         ? 'DOCUMENTO CORPORATIVO'
                         : 'RECURSO ORIGINAL'
                     : 'CAPACIDADES CODIFIKA'}
             </p>
-            <h3>{featured.name}</h3>
-            <p>{featured.intro}</p>
+            <h3>{displayedFeatured.name}</h3>
+            <p>{displayedFeatured.intro}</p>
             <ul>
-              {featured.features.slice(0, 2).map((feature) => (
+              {displayedFeatured.features.slice(0, 2).map((feature) => (
                 <li key={feature}>
                   <Check size={14} />
                   {feature}
                 </li>
               ))}
             </ul>
-            <Link href={featured.href} onClick={onNavigate} className={styles.previewLink}>
+            <Link href={displayedFeatured.href} onClick={onNavigate} className={styles.previewLink}>
               {mode === 'products'
                 ? 'Ver beneficios y detalles'
-                : featured.partner
+                : displayedFeatured.partner
                   ? 'Conocer plataforma'
                   : mode === 'resources'
-                    ? featured.slug === 'demo'
+                    ? displayedFeatured.slug === 'demo'
                       ? 'Explorar demostración'
-                      : featured.slug === 'integraciones'
+                      : displayedFeatured.slug === 'integraciones'
                         ? 'Evaluar integración'
-                        : featured.slug === 'casos-de-exito'
+                        : displayedFeatured.slug === 'casos-de-exito'
                           ? 'Conocer colaboraciones'
-                          : featured.slug === 'portafolio'
+                          : displayedFeatured.slug === 'portafolio'
                             ? 'Consultar portafolio'
                             : 'Leer guía'
                     : 'Explorar servicio'}

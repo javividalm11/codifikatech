@@ -54,11 +54,6 @@
   height: auto;
   border-radius: 12px;
 }
-.content figcaption {
-  color: var(--color-secondary);
-  font-size: 11px;
-  margin-top: 10px;
-}
 .content h3 {
   font-size: clamp(24px, 2.5vw, 32px);
   margin-bottom: 20px;

@@ -21,7 +21,6 @@ import {
   productPath,
   productCategoryHref,
   productImage,
-  productThumbnail,
   productBrand,
   type Product,
   type ProductCategory,
@@ -71,11 +70,12 @@ function ProductRow({ product }: { product: Product }) {
       <Link href={productPath(product)} className={styles.productRow}>
         <div className={styles.rowImage}>
           <Image
-            src={productThumbnail(product)}
+            src={`/images/products/rows/${product.slug}.webp`}
             alt=""
-            width={144}
-            height={112}
-            sizes="(max-width: 600px) 72px, 96px"
+            width={720}
+            height={480}
+            sizes="(max-width: 600px) 88px, (max-width: 1100px) 112px, 128px"
+            unoptimized
           />
         </div>
         <div className={styles.rowCopy}>
@@ -85,7 +85,7 @@ function ProductRow({ product }: { product: Product }) {
         <span className={styles.rowMeta}>
           {brand ? <PartnerLogo slug={brand.slug} name={brand.name} decorative /> : 'Por proyecto'}
         </span>
-        <ArrowUpRight size={18} className={styles.rowArrow} aria-hidden="true" />
+        <ArrowUpRight size={30} className={styles.rowArrow} aria-hidden="true" />
       </Link>
     </article>
   );
@@ -180,15 +180,16 @@ export function ProductDetail({
       <Breadcrumb items={[{ name: 'Productos', href: '/productos' }, { name: product.name }]} />
       <section className={`container ${styles.productHero}`}>
         <div>
-          <Link className="eyebrow" href={productCategoryHref(category)}>
-            {category.name}
-          </Link>
-          {brand && (
-            <div className={styles.brand}>
-              <PartnerLogo slug={brand.slug} name={brand.name} />
-            </div>
-          )}
-          <h1>{product.name}</h1>
+          <h1 className={brand ? styles.brandTitle : 'sr-only'}>
+            {brand ? (
+              <>
+                <PartnerLogo slug={brand.slug} name={brand.name} decorative />
+                <span className="sr-only">{product.name}</span>
+              </>
+            ) : (
+              product.name
+            )}
+          </h1>
           <h2>{product.headline}</h2>
           <p>{product.intro}</p>
           <div className={styles.actions}>
@@ -216,7 +217,6 @@ export function ProductDetail({
               sizes="(max-width: 900px) 100vw, 50vw"
               preload
             />
-            <figcaption>Imagen ilustrativa generada · No es una captura del producto</figcaption>
           </figure>
         )}
       </section>

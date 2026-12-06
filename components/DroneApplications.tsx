@@ -29,7 +29,6 @@ export default function DroneApplications() {
                   height={1024}
                   sizes="(max-width: 900px) 100vw, 360px"
                 />
-                <figcaption>Imagen ilustrativa generada</figcaption>
               </figure>
               <div>
                 <h3>{application.headline}</h3>

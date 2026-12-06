@@ -1,11 +1,29 @@
 import { pageMetadata } from '@/lib/metadata';
-import Link from 'next/link';
-import Image from 'next/image';
+import BrandParticles from '@/components/BrandParticles';
+import ServiceCardRail from '@/components/ServiceCardRail';
 import { CTA, Breadcrumb } from '@/components/Common';
 import SuccessStories from '@/components/SuccessStories';
 import CompanyPrinciples from '@/components/CompanyPrinciples';
 import { companyIdentity } from '@/lib/company';
+import { offeringPath, services } from '@/lib/content';
+import { serviceImages } from '@/lib/service-images';
 import styles from './page.module.css';
+const featuredServiceSlugs = [
+  'software-a-medida',
+  'sistemas-erp',
+  'paginas-web',
+  'integraciones',
+  'nube',
+  'staffing',
+];
+const featuredServices = services
+  .filter((service) => featuredServiceSlugs.includes(service.slug))
+  .map((service) => ({
+    name: service.name,
+    description: service.intro,
+    href: offeringPath(service),
+    image: serviceImages[service.slug],
+  }));
 export const metadata = pageMetadata(
   'Nosotros',
   'Conoce a Codifika Technologies, desarrollo de software e integración tecnológica desde México.',
@@ -21,15 +39,7 @@ export default function Page() {
           <h1>¿Quiénes somos?</h1>
           <p data-company-copy="about">{companyIdentity.about}</p>
         </div>
-        <Image
-          className={styles.logo}
-          src="/images/CodifikaLogo.png"
-          alt="Logotipo de Codifika Technologies"
-          width={1280}
-          height={1296}
-          sizes="(max-width: 900px) 220px, 280px"
-          loading="eager"
-        />
+        <BrandParticles />
       </section>
       <section className="about-statement">
         <div className="container">
@@ -70,25 +80,10 @@ export default function Page() {
           <CompanyPrinciples />
         </div>
       </section>
-      <section className="section container">
+      <section className="section container" aria-labelledby="about-services-title">
         <p className="eyebrow">DEL ANÁLISIS A LA OPERACIÓN</p>
-        <h2>Un camino compartido.</h2>
-        <div className="process-grid">
-          {[
-            ['Descubrimiento', 'Alineamos necesidades, usuarios y prioridades.'],
-            ['Diseño y arquitectura', 'Definimos experiencia, alcance y conexiones.'],
-            ['Desarrollo y validación', 'Construimos por etapas y revisamos los resultados.'],
-            ['Implementación y evolución', 'Preparamos la operación y sus siguientes pasos.'],
-          ].map(([a, b]) => (
-            <div key={a}>
-              <h3>{a}</h3>
-              <p>{b}</p>
-            </div>
-          ))}
-        </div>
-        <Link href="/servicios" className="text-link">
-          Explora nuestros servicios
-        </Link>
+        <h2 id="about-services-title">Un camino compartido.</h2>
+        <ServiceCardRail items={featuredServices} />
       </section>
       <SuccessStories preview />
       <CTA />

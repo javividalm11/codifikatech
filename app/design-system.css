@@ -29,12 +29,11 @@
   --radius-card: 16px;
   --radius-control: 10px;
   --duration: 180ms;
+  --duration-navigation: 360ms;
+  --duration-menu-item: 400ms;
+  --delay-menu-step: 32ms;
+  --duration-menu-exit: 100ms;
   --site-header-height: 128px;
-}
-@media (min-width: 1201px) and (max-width: 1799px) {
-  :root {
-    --site-header-height: 188px;
-  }
 }
 @media (max-width: 480px) {
   :root {

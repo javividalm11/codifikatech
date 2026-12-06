@@ -1,6 +1,6 @@
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(220px, 21vw, 280px);
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 32vw, 480px);
   align-items: center;
   gap: clamp(32px, 4vw, 64px);
 }
@@ -13,20 +13,10 @@
   font-size: 18px;
   line-height: 1.6;
 }
-.logo {
-  display: block;
-  width: 100%;
-  height: auto;
-  justify-self: end;
-}
 @media (max-width: 900px) {
   .intro {
     grid-template-columns: minmax(0, 1fr);
     gap: 40px;
-  }
-  .logo {
-    width: min(52vw, 220px);
-    justify-self: center;
   }
 }
 @media (max-width: 760px) {

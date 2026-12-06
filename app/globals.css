@@ -1011,24 +1011,6 @@ details p {
 .features-section .related-grid p:last-child {
   margin-top: 25px;
 }
-.process-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 30px;
-  margin-block: 45px;
-}
-.process-grid > div {
-  border-top: 2px solid var(--blue);
-  padding-top: 24px;
-}
-.process-grid h3 {
-  font-size: 22px;
-  line-height: 1.2;
-  margin-bottom: 18px;
-}
-.process-grid p {
-  font-size: 14px;
-}
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1588,13 +1570,6 @@ details p {
   }
   .faq-section {
     padding-bottom: 50px;
-  }
-  .process-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 25px;
-  }
-  .process-grid h3 {
-    font-size: 20px;
   }
   .about-statement {
     padding-block: 60px;

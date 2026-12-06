@@ -149,9 +149,12 @@ export const products: Product[] = [
     intro:
       'Verificación facial 3D y prueba de vida para procesos de registro y autenticación remota.',
     benefits: [
-      ['Registro a distancia', 'Incorpora verificación facial al recorrido digital del usuario.'],
       [
-        'Comprobación de presencia',
+        'Registro a distancia (onboarding)',
+        'Incorpora verificación facial al recorrido digital del usuario.',
+      ],
+      [
+        'Comprobación de presencia - autenticación',
         'La prueba de vida aporta una señal adicional frente a intentos de suplantación.',
       ],
       [

@@ -30,7 +30,14 @@
     0 1px 0 var(--color-border),
     0 8px 28px #10182c08;
   opacity: 1;
-  transition: opacity 160ms ease;
+  transition: opacity 220ms ease;
+}
+.header[data-menu-open='true'] {
+  z-index: 100;
+}
+.header[data-menu-open='true']::before {
+  background: white;
+  box-shadow: 0 1px 0 var(--color-border);
 }
 .header[data-hidden='true'] {
   top: calc(-1 * var(--site-header-height) - 2px);
@@ -47,8 +54,8 @@
 }
 .header :global(.nav-wrap) {
   height: 100%;
-  width: min(1760px, calc(100% - var(--space) * 2));
-  gap: 24px;
+  width: min(1760px, calc(100% - clamp(24px, 3vw, 48px) * 2));
+  gap: 20px;
 }
 .header .brand {
   flex-shrink: 0;
@@ -126,15 +133,29 @@
   }
 }
 @media (min-width: 1201px) and (max-width: 1799px) {
-  .header :global(.nav-wrap) {
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 8px;
+  .header[data-scroll-header] {
+    --header-brand-symbol-size: clamp(64px, calc(6.666667vw - 16px), 104px);
+    --header-brand-name-size: calc(var(--header-brand-symbol-size) * 0.3076923);
+    --header-brand-tagline-size: calc(var(--header-brand-symbol-size) * 0.2307692);
+    --header-brand-gap: calc(var(--header-brand-symbol-size) * 0.2692308);
+    --header-brand-line-gap: calc(var(--header-brand-symbol-size) * 0.0961538);
   }
-  .header :global(.navigation) {
-    width: 100%;
-    justify-content: flex-end;
+  .header :global(.navigation),
+  .header .navigationTriggers {
+    gap: clamp(8px, calc(1.333333vw - 8px), 16px);
+  }
+}
+@media (min-width: 1201px) and (max-width: 1535px) {
+  .header :global(.navigation) > :global(.button) {
+    padding-inline: 14px;
+  }
+  .desktopSearch {
+    width: 44px;
+    padding: 0;
+  }
+  .desktopSearch span,
+  .desktopSearch kbd {
+    display: none;
   }
 }
 
@@ -154,6 +175,11 @@
   outline-color: var(--color-accent);
 }
 @media (min-width: 1201px) {
+  .header :global(.navigation),
+  .header .navigationTriggers {
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+  }
   .header :global(.navigation) > :global(.button) {
     white-space: nowrap;
     flex-shrink: 0;

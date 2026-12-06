@@ -1,0 +1,216 @@
+.rail {
+  --service-card-width: clamp(272px, 27vw, 352px);
+  --service-card-gap: 24px;
+  min-width: 0;
+  margin-top: 40px;
+}
+.viewport {
+  overflow-x: auto;
+  padding: 4px 2px 12px;
+  scrollbar-width: none;
+}
+.viewport::-webkit-scrollbar {
+  display: none;
+}
+.track {
+  display: flex;
+  width: max-content;
+}
+.group {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--service-card-gap);
+  margin: 0;
+  padding: 0 var(--service-card-gap) 0 0;
+  list-style: none;
+}
+.item {
+  width: var(--service-card-width);
+  flex: 0 0 var(--service-card-width);
+  min-width: 0;
+}
+.card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+  transition: border-color var(--duration);
+}
+.card:hover {
+  border-color: var(--color-primary);
+}
+.image {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--color-background);
+}
+.image img {
+  object-fit: cover;
+  transition: transform var(--duration);
+}
+.card:hover .image img {
+  transform: scale(1.035);
+}
+.copy {
+  padding: 24px;
+}
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  justify-content: space-between;
+}
+.title {
+  display: block;
+  min-width: 0;
+  min-height: 58px;
+  margin: 0 0 16px;
+  font-size: 24px;
+  font-family: var(--font-heading), sans-serif;
+  font-weight: 550;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.titleRow svg {
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+.copy p {
+  color: var(--color-secondary);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin-top: 24px;
+}
+.control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-secondary);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.control:hover {
+  color: var(--color-primary);
+}
+.card:focus-visible,
+.control:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+.rail[data-mode='animated'] .viewport {
+  overflow: hidden;
+}
+.rail[data-mode='animated'] .track {
+  animation: services-flow 64s linear infinite;
+  animation-play-state: paused;
+}
+.rail[data-play='running'] .track {
+  animation-play-state: running;
+}
+.rail:focus-within .track {
+  animation-play-state: paused;
+}
+/* Show every original destination when navigating with the keyboard. */
+.rail:has(.card:focus-visible) .viewport {
+  overflow: visible;
+}
+.rail:has(.card:focus-visible) .track {
+  display: block;
+  width: 100%;
+  transform: none !important;
+}
+.rail:has(.card:focus-visible) .group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0;
+}
+.rail:has(.card:focus-visible) .item {
+  width: auto;
+}
+.rail:has(.card:focus-visible) .duplicate {
+  display: none;
+}
+@media (hover: hover) {
+  .rail:hover .track {
+    animation-play-state: paused;
+  }
+}
+@keyframes services-flow {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (max-width: 900px) {
+  .rail:has(.card:focus-visible) .group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .rail {
+    --service-card-width: min(82vw, 352px);
+    --service-card-gap: 16px;
+    margin-top: 28px;
+  }
+  .copy {
+    padding: 20px;
+  }
+  .rail:has(.card:focus-visible) .group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .rail .track {
+    display: block;
+    width: 100%;
+    animation: none !important;
+    transform: none !important;
+  }
+  .rail .group {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 0;
+  }
+  .rail .item {
+    width: auto;
+  }
+  .rail .duplicate,
+  .rail .control {
+    display: none;
+  }
+  .rail .image img,
+  .rail .card {
+    transition: none;
+  }
+  .rail .card:hover .image img {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 900px) {
+  .rail .group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 600px) {
+  .rail .group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
